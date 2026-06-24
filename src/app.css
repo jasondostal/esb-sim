@@ -1,0 +1,118 @@
+/* esb-sim design tokens — dark-first, OKLCH-saturated, functional density. */
+:root {
+  /* surfaces (dark) */
+  --bg-0: oklch(18% 0.012 264);
+  --bg-1: oklch(22% 0.015 264);
+  --bg-2: oklch(26% 0.018 264);
+  --bg-3: oklch(31% 0.02 264);
+  --border: oklch(34% 0.02 264);
+  --border-strong: oklch(44% 0.03 264);
+
+  /* text */
+  --text: oklch(90% 0.01 264);
+  --text-dim: oklch(68% 0.015 264);
+  --text-faint: oklch(54% 0.015 264);
+
+  /* accents — status through color */
+  --accent: oklch(72% 0.17 264); /* primary / selection — periwinkle */
+  --accent-bg: oklch(72% 0.17 264 / 0.16);
+  --produce: oklch(72% 0.16 150); /* green — production / healthy */
+  --consume: oklch(74% 0.15 230); /* blue — consumption */
+  --topic: oklch(76% 0.15 300); /* violet — topic / fan-out */
+  --queue: oklch(78% 0.13 230); /* cyan-blue — queue */
+  --warn: oklch(80% 0.16 85); /* amber — backlog / warning */
+  --danger: oklch(66% 0.2 25); /* red — DLQ / failure */
+
+  --sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+  --radius: 7px;
+  --radius-sm: 4px;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app { display: flex; flex-direction: column; }
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 9px;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+button:hover { background: var(--bg-3); border-color: var(--border-strong); }
+button:active { transform: translateY(0.5px); }
+button.primary { background: var(--accent-bg); border-color: var(--accent); color: var(--text); }
+button.icon { padding: 4px 7px; }
+
+input, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px 6px;
+}
+input:focus, select:focus { outline: none; border-color: var(--accent); }
+select, input { max-width: 100%; }
+input[type='range'] { padding: 0; accent-color: var(--accent); }
+
+.mono { font-family: var(--mono); }
+.dim { color: var(--text-dim); }
+.faint { color: var(--text-faint); }
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Svelte Flow surface retint to match our palette */
+.svelte-flow { background: var(--bg-0) !important; }
+.svelte-flow__edge-path { stroke-width: 1.5; }
+.svelte-flow__handle { background: var(--border-strong); border: none; width: 7px; height: 7px; }
+.svelte-flow__controls {
+  box-shadow: 0 4px 14px oklch(0% 0 0 / 0.4);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden;
+}
+.svelte-flow__controls-button {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  width: 26px; height: 26px;
+}
+.svelte-flow__controls-button svg,
+.svelte-flow__controls-button svg path { fill: var(--text-dim); }
+.svelte-flow__controls-button:hover { background: var(--bg-3); }
+.svelte-flow__controls-button:hover svg,
+.svelte-flow__controls-button:hover svg path { fill: var(--text); }
+.svelte-flow__attribution { display: none; }
+
+/* ---- touch / phone ---- */
+@media (max-width: 860px) {
+  button { min-height: 36px; padding: 6px 11px; }
+  button.icon { min-height: 32px; }
+  /* 16px inputs stop iOS Safari from auto-zooming on focus */
+  input, select { min-height: 34px; font-size: 16px; }
+  input[type='range'] { min-height: 0; }
+  input[type='checkbox'] { min-height: 0; width: 18px; height: 18px; }
+}
