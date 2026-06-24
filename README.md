@@ -2,6 +2,8 @@
 
 A graphical, browser-based simulator for **event-driven / messaging architectures on Azure**. Draw a topology of producers, messaging resources, and consumers; run a deterministic discrete-event engine over it; fire a single event and watch it cascade through the system one hop at a time.
 
+![esb·sim — the canvas running the Northwind scenario](docs/esbsim.png)
+
 It models real Azure messaging services with their actual behaviours — Service Bus topics/subscriptions with filter rules and dead-lettering, Event Grid push delivery, Event Hubs consumer groups and partition ordering, Storage Queues, Functions, and APIM for the synchronous read-side — so you can reason about routing, fan-out, back-pressure, duplicates, ordering, and failure modes before wiring up anything for real. It also exports the Service Bus subset to the official Azure Service Bus emulator config.
 
 ## Why
